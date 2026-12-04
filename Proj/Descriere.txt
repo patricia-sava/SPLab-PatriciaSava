@@ -1,0 +1,12 @@
+Proiect Individual: Cocktail & Mixology Lab
+
+Descriere:
+Aplicatie web RESTful dezvoltata in Spring Boot cu baza de date H2 pentru gestionarea retetelor de cocktailuri structurate arborescent.
+
+Tree Structure:
+CocktailMenu -> Cocktail -> PrepStage -> [LiquidIngredient (ml, ABV%), MixAction (instructiune, secunde), GarnishItem (descriere, imagine)]
+
+Functionalitati principale:
+- <add>: Adaugarea de meniuri, cocktailuri, etape de preparare si ingrediente/actiuni/decoruri.
+- <view>: Vizualizarea structurii complete a unui cocktail sau meniu prin REST API si interfata web.
+- <summary>: Calcularea automata a volumului total (ml), a concentratiei finale de alcool (ABV%) si a timpului total de preparare (secunde).

@@ -1,6 +1,6 @@
 package ro.uvt.mixologylab.models;
 
-package ro.uvt.mixologylab.models;
+import ro.uvt.mixologylab.visitors.DrinkElementVisitor;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
@@ -37,4 +37,6 @@ public abstract class DrinkElement {
     public DrinkElement(String name) {
         this.name = name;
     }
+
+    public abstract void accept(DrinkElementVisitor visitor);
 }

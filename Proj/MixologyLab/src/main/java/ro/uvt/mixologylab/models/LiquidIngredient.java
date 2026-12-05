@@ -1,4 +1,5 @@
 package ro.uvt.mixologylab.models;
+import ro.uvt.mixologylab.visitors.DrinkElementVisitor;
 
 import jakarta.persistence.Entity;
 import lombok.Data;
@@ -25,5 +26,10 @@ public class LiquidIngredient extends DrinkElement {
         super(name); //trimite numele catre constructorul calsei parinte sa il salveze acolo
         this.volumeMl = volumeMl;
         this.abvPercentage = abvPercentage;
+    }
+
+    @Override
+    public void accept(DrinkElementVisitor visitor) {
+        visitor.visit(this);
     }
 }

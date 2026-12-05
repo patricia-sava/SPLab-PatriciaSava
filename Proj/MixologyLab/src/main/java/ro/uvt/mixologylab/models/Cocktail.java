@@ -1,5 +1,5 @@
 package ro.uvt.mixologylab.models;
-
+import ro.uvt.mixologylab.visitors.DrinkElementVisitor;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -36,5 +36,12 @@ public class Cocktail {
 
     public void addStage(DrinkElement stage) {
         this.stages.add(stage);
+    }
+
+    //putem trimite direct vizitatorul pe un cocktail întreg
+    public void accept(DrinkElementVisitor visitor) {
+        for (DrinkElement stage : stages) {
+            stage.accept(visitor);
+        }
     }
 }

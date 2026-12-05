@@ -1,5 +1,5 @@
 package ro.uvt.mixologylab.models;
-
+import ro.uvt.mixologylab.visitors.DrinkElementVisitor;
 import jakarta.persistence.Entity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -21,5 +21,10 @@ public class MixAction extends DrinkElement {
         super(name); //trimite numele actiunii la cls parinte
         this.instruction = instruction;
         this.durationSeconds = durationSeconds;
+    }
+
+    @Override
+    public void accept(DrinkElementVisitor visitor) {
+        visitor.visit(this);
     }
 }

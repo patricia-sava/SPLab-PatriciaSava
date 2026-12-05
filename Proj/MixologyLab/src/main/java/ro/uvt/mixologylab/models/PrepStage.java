@@ -10,6 +10,8 @@ import lombok.NoArgsConstructor;
 
 import java.util.ArrayList;
 import java.util.List;
+import ro.uvt.mixologylab.visitors.DrinkElementVisitor;
+
 //ramura (nod compus)
 //contine o lista de DrinkElement
 //poate contine lichide, decoruri, actiuni sau alte sub-etape
@@ -34,5 +36,14 @@ public class PrepStage extends DrinkElement {
 
     public void addElement(DrinkElement element) {
         this.elements.add(element);
+    }
+
+    //vizitatorul parcurge arborele trecand prin fiecare element din lista
+    @Override
+    public void accept(DrinkElementVisitor visitor) {
+        visitor.visit(this);
+        for (DrinkElement element : elements) {
+            element.accept(visitor);
+        }
     }
 }
